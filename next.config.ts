@@ -1,9 +1,14 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Static export for GitHub Pages project site:
+  // https://harshavardhaneaswar1-dot.github.io/portfolio/
+  output: "export",
+  trailingSlash: true,
+  basePath: "/portfolio",
+  images: {
+    unoptimized: true,
+  },
   turbopack: {
     rules: {
       "*.css": {

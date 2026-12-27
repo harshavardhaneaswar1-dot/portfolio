@@ -1,1 +1,275 @@
 @import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Three-colour system (Rule 008)
+   DARK: ink #0B1320 · LIGHT: paper #F7F4ED · MODERATE: amber #C27A2C
+   Every other colour token below is a tint or shade of those three.
+------------------------------------------------------------------- */
+@theme inline {
+  --color-ink: #0b1320;
+  --color-ink-soft: #111c2e;
+  --color-ink-deep: #070c15;
+  --color-paper: #f7f4ed;
+  --color-paper-deep: #ede7da;
+  --color-amber: #c27a2c;
+  --color-amber-deep: #8a4a10;
+  --color-amber-soft: #e6ae70;
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-display: var(--font-instrument), Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@layer base {
+  :root {
+    --ink: #0b1320;
+    --paper: #f7f4ed;
+    --amber: #c27a2c;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  *,
+  ::before,
+  ::after {
+    border-color: color-mix(in srgb, var(--ink) 12%, transparent);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--amber);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .bg-ink :focus-visible,
+  .credential-dialog :focus-visible {
+    outline-color: #e6ae70;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    [data-reveal="ready"] {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+}
+
+/* ---------- Keyframes ---------- */
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-scene-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.045);
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer components {
+  .hero-grid {
+    background-image:
+      linear-gradient(
+        to right,
+        color-mix(in srgb, var(--paper) 5%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--paper) 5%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 72px 72px;
+    mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 90%);
+  }
+
+  .hero-glow {
+    background:
+      radial-gradient(
+        ellipse 42% 50% at 76% 44%,
+        color-mix(in srgb, var(--amber) 26%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 36% 36% at 12% 8%,
+        color-mix(in srgb, var(--amber) 11%, transparent),
+        transparent 72%
+      );
+  }
+
+  .dot-grid {
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--ink) 16%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+
+  .hero-enter {
+    animation: hero-enter 0.85s var(--ease-out) both;
+    animation-delay: var(--enter-delay, 0ms);
+  }
+
+  .hero-scene-enter {
+    animation: hero-scene-enter 1.15s var(--ease-out) 0.15s both;
+  }
+
+  .fallback-ring {
+    animation: soft-pulse 7s ease-in-out infinite;
+  }
+
+  [data-reveal="ready"] {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 0.7s var(--ease-out),
+      transform 0.7s var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  [data-reveal="ready"][data-visible="true"] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .eyebrow {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.6875rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .credential-card {
+    animation: card-in 0.55s var(--ease-out) both;
+    animation-delay: var(--card-delay, 0ms);
+  }
+
+  .credential-card:has(button:focus-visible) {
+    outline: 2px solid var(--amber);
+    outline-offset: 3px;
+  }
+
+  /* Native dialog: the element itself is the panel. */
+  .credential-dialog {
+    width: min(1060px, calc(100vw - 1.5rem));
+    max-width: none;
+    max-height: calc(100dvh - 1.5rem);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 1.5rem;
+    background: var(--paper);
+    color: var(--ink);
+    overflow: hidden;
+    box-shadow: 0 40px 120px rgba(7, 12, 21, 0.55);
+  }
+
+  .credential-dialog[open] {
+    animation: dialog-in 0.28s var(--ease-out) both;
+  }
+
+  .credential-dialog::backdrop {
+    background: color-mix(in srgb, var(--ink) 86%, transparent);
+    backdrop-filter: blur(10px);
+    animation: backdrop-in 0.25s ease-out both;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}

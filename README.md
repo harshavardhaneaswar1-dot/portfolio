@@ -1,34 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Goram Harsha Vardhan Naik — Portfolio
 
-## Getting Started
+A single-page portfolio for an aspiring Data Analyst & Web Developer (B.Tech AI & Data Science, 2024–2028). It presents a 50-day Data Analyst internship, two Forage job simulations and 10 certificates/trainings in an editorial **Ink · Paper · Amber** design with a custom Three.js hero scene.
 
-First, run the development server:
+**Live site:** <https://harshavardhaneaswar1-dot.github.io/portfolio/>
 
-```bash
+## Features
+
+- Next.js 16 App Router static export hosted on GitHub Pages
+- Tailwind CSS with a strict three-colour token system
+- Custom Three.js "Signal Prism" hero scene (single canvas, reduced-motion and no-WebGL fallbacks)
+- Filterable credentials grid with an accessible native `<dialog>` viewer, previews and original certificates
+- Fully responsive, keyboard accessible, no tracking or backend
+- Typed local content manifests for easy maintenance
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Framework | Next.js 16.5.3 (App Router, TypeScript) |
+| UI | React 19.3.1, Tailwind CSS 4 |
+| 3D | Three.js 0.188.0 (direct, no wrapper library) |
+| Hosting | GitHub Pages (static export, `basePath: /portfolio`) |
+| Assets | Pre-generated WebP previews + allowlisted original PDFs/images |
+
+## Local Development
+
+```powershell
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open <http://localhost:3000/portfolio/>.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build & Preview Static Export
 
-## Learn More
+```powershell
+npm run build
+python scripts/serve_export.py --port 4173
+```
 
-To learn more about Next.js, take a look at the following resources:
+Open <http://127.0.0.1:4173/portfolio/>.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Quality Checks
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```powershell
+npm run lint
+npm run typecheck
+npm run audit:prod
+npm run build
+```
 
-## Deploy on Vercel
+## Project Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```text
+src/app/                 layout, page, styles, favicon
+src/components/layout/   Header, Footer
+src/components/sections/ Hero, About, Experience, AppliedWork, Credentials, SkillsEducation, Contact
+src/components/three/    HeroScene (Three.js) + browser-only wrapper
+src/components/credentials/ CredentialsExplorer
+src/components/ui/       Reveal, SectionHeading
+src/content/             typed portfolio + credential manifests
+src/lib/site.ts          site constants + assetPath helper
+public/credentials/      previews + originals
+scripts/                 asset pipeline + static export server
+docs/                    PRD, design, architecture, setup, security, QA, debugging
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Documentation
+
+- [`docs/PRD.md`](docs/PRD.md) — goals, scope, credential allowlist
+- [`docs/DESIGN.md`](docs/DESIGN.md) — colour system, typography, Three.js art direction
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — rendering, asset and deployment architecture
+- [`docs/Authentication & Security.md`](docs/Authentication%20%26%20Security.md) — privacy and data allowlist/exclusions
+- [`docs/Setup.md`](docs/Setup.md) — install, run, build, deploy
+- [`docs/Testing & QA.md`](docs/Testing%20%26%20QA.md) — test matrix and measured results
+- [`docs/Project Implementation.md`](docs/Project%20Implementation.md) — decisions, timeline, change log
+- [`docs/Feature Development.md`](docs/Feature%20Development.md) — how to extend the site
+- [`docs/Debugging.md`](docs/Debugging.md) — common issues
+
+## Deployment
+
+Pushes to `main` trigger `.github/workflows/deploy.yml`, which installs, lints, typechecks, builds the static export and deploys `out/` to GitHub Pages. Pages must be configured with **GitHub Actions** as the source.
+
+## Licence & Content
+
+Personal portfolio content and certificate images belong to Goram Harsha Vardhan Naik. Code is provided for this personal project; please do not reuse personal details or credential images.
