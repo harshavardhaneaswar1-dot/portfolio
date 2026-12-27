@@ -7,11 +7,25 @@ export const navItems = [
   { label: "Contact", href: "#contact" },
 ] as const;
 
-export const heroStats = [
-  { value: "50 days", label: "Data Analyst internship" },
+export type HeroStat = {
+  /** Final text shown in SSR, without JS and under reduced motion. */
+  value: string;
+  label: string;
+  /** Optional count-up target for the numeric leading value. */
+  countTo?: number;
+  suffix?: string;
+};
+
+export const heroStats: readonly HeroStat[] = [
+  {
+    value: "50 days",
+    label: "Data Analyst internship",
+    countTo: 50,
+    suffix: " days",
+  },
   { value: "Best Performer", label: "Elevate Labs award" },
-  { value: "10", label: "Certificates & trainings" },
-] as const;
+  { value: "10", label: "Certificates & trainings", countTo: 10 },
+];
 
 export const about = {
   paragraphs: [
@@ -27,6 +41,15 @@ export const about = {
   ],
 } as const;
 
+export type ExperienceMetric = {
+  /** Final text shown in SSR, without JS and under reduced motion. */
+  value: string;
+  label: string;
+  /** Optional count-up target for the numeric leading value. */
+  countTo?: number;
+  suffix?: string;
+};
+
 export const experience = {
   role: "Data Analyst Intern",
   company: "Elevate Labs",
@@ -37,10 +60,10 @@ export const experience = {
   award: "Best Performer",
   certificateNote: "Internship certificate dated 23 Aug 2026",
   metrics: [
-    { value: "540K+", label: "transactions analysed" },
-    { value: "531K", label: "valid records prepared" },
+    { value: "540K+", label: "transactions analysed", countTo: 540, suffix: "K+" },
+    { value: "531K", label: "valid records prepared", countTo: 531, suffix: "K" },
     { value: "4 + 7", label: "exec charts + narrated slides" },
-  ],
+  ] as readonly ExperienceMetric[],
   bullets: [
     "Cleaned and analysed an online retail dataset of 540K+ transactions using Python (pandas) and Excel, preparing 531K valid records.",
     "Uncovered revenue trends — including a November 2011 peak of ~$1.51M and a February low of ~$0.52M — plus the top 10 revenue-generating countries outside the UK and top 10 customers to guide expansion.",

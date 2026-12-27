@@ -38,13 +38,13 @@ python scripts/serve_export.py --port 4173   # preview out/ at http://127.0.0.1:
 - Keep `basePath` in `next.config.ts` and `BASE_PATH` in `src/lib/site.ts` in sync (`/portfolio`).
 - Every `public/` asset URL goes through `assetPath()`; manifest paths omit `/portfolio`.
 - Default to Server Components. Add `"use client"` only to interactive leaf components.
-- Three.js lives only in `src/components/three/HeroScene.tsx`, loaded with `next/dynamic` + `ssr: false` from `HeroSceneWrapper` (Client Component). Keep one WebGL canvas, dispose resources, support reduced motion and WebGL fallback.
+- Three.js lives only in `src/components/three/` (`HeroScene.tsx` + `ContactScene.tsx`, shared `aurum-env.ts`). Each scene is loaded with `next/dynamic` + `ssr: false` from its Client Component wrapper (`HeroSceneWrapper`, `ContactSceneWrapper`). The contact scene is lazy-mounted at `lg+` only, so mobile has a single canvas. Dispose resources, support reduced motion and keep the CSS/SVG fallbacks.
 - No extra UI, icon, animation or carousel dependencies without approval. Current runtime dependencies: `next`, `react`, `react-dom`, `three`.
 - All copy/content lives in `src/content/`; do not scatter facts in components.
 
 ## Design Guardrails
 
-- Exactly three base colours: ink `#0B1320`, paper `#F7F4ED`, amber `#C27A2C` (plus derived tints/shades defined in `globals.css`).
+- v2 "Midnight Aurum" palette: three core colours — ink `#070B14`, paper `#F7F2E8`, amber `#D9A441` — plus two decorative light accents, iris `#7B6CFF` and aqua `#3FD6C4`, which are never used for body text or to carry meaning alone. Derived tints/shades and effects live in `globals.css` and `docs/DESIGN.md`.
 - Do not use default Tailwind palette classes (`gray-*`, `blue-*`, `white`, `black`, etc.).
 - Keep typography (Manrope + Instrument Serif), spacing, radii and section rhythm consistent with `docs/DESIGN.md`.
 - Accessibility: semantic landmarks, focus-visible states, keyboard-operable controls, AA contrast, `prefers-reduced-motion` support.

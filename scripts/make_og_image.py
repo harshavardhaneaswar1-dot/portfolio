@@ -1,8 +1,10 @@
 """Generate the 1200x630 social preview image (public/og-image.png).
 
-Uses the same three base colours and the prism motif as the site. Fonts are
-downloaded from the Google Fonts repository into a cache directory on first
-run (build-time tool only; the site itself self-hosts fonts via next/font).
+Uses the v2 "Midnight Aurum" palette (obsidian ink / ivory paper / champagne
+gold with decorative iris + aqua aurora light) and the prism motif from the
+hero scene. Fonts are downloaded from the Google Fonts repository into a
+cache directory on first run (build-time tool only; the site itself
+self-hosts fonts via next/font).
 
 Usage:
     python scripts/make_og_image.py --out public/og-image.png
@@ -18,13 +20,16 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-INK = (11, 19, 32)
-INK_SOFT = (17, 28, 46)
-PAPER = (247, 244, 237)
-PAPER_DEEP = (237, 231, 218)
-AMBER = (194, 122, 44)
-AMBER_SOFT = (230, 174, 112)
-AMBER_DEEP = (138, 74, 16)
+INK = (7, 11, 20)
+INK_SOFT = (14, 22, 40)
+PAPER = (247, 242, 232)
+PAPER_DEEP = (236, 228, 211)
+AMBER = (217, 164, 65)
+AMBER_SOFT = (241, 205, 138)
+AMBER_DEEP = (138, 86, 18)
+IRIS = (123, 108, 255)
+IRIS_LIGHT = (155, 141, 255)
+AQUA = (63, 214, 196)
 
 FONT_URLS = {
     "InstrumentSerif-Regular.ttf": "https://github.com/google/fonts/raw/main/ofl/instrumentserif/InstrumentSerif-Regular.ttf",
@@ -152,24 +157,27 @@ def draw_prism(draw: ImageDraw.ImageDraw, cx: float, cy: float, radius: float):
     light = np.array([0.45, 0.62, 0.64])
     light /= np.linalg.norm(light)
 
-    # Outer wireframe shell, rotated differently
-    shell_rot = rotation_matrix(0.32, -0.35, -0.12)
-    shell = verts @ shell_rot.T * (radius * 1.58)
-    shell_pts = project(shell, cx, cy, 1.0)
+    # Outer wireframe shells (iris + aqua aurora light), rotated differently
+    overlay = Image.new("RGBA", (SW, SH), (0, 0, 0, 0))
+    od = ImageDraw.Draw(overlay)
     edge_set = set()
     for a, b, c in faces:
         for u, v in ((a, b), (b, c), (c, a)):
             edge_set.add((min(u, v), max(u, v)))
-    overlay = Image.new("RGBA", (SW, SH), (0, 0, 0, 0))
-    od = ImageDraw.Draw(overlay)
-    for u, v in edge_set:
-        od.line([tuple(shell_pts[u]), tuple(shell_pts[v])], fill=(*AMBER_SOFT, 46), width=int(1.3 * S))
+    for scale, rot_xyz, color, alpha, line_w in (
+        (radius * 1.58, (0.32, -0.35, -0.12), IRIS, 70, 1.3),
+        (radius * 1.76, (-0.22, 0.5, 0.35), AQUA, 40, 1.1),
+    ):
+        shell = verts @ rotation_matrix(*rot_xyz).T * scale
+        shell_pts = project(shell, cx, cy, 1.0)
+        for u, v in edge_set:
+            od.line([tuple(shell_pts[u]), tuple(shell_pts[v])], fill=(*color, alpha), width=int(line_w * S))
 
     # Rings behind the core
     for ring_r, squash, angle_deg, color, alpha, width in (
-        (radius * 1.86, 0.26, -24, AMBER, 185, 2.6),
-        (radius * 2.16, 0.22, 36, PAPER, 52, 1.8),
-        (radius * 1.66, 0.30, 8, AMBER_SOFT, 74, 1.6),
+        (radius * 1.86, 0.26, -24, AMBER, 195, 2.6),
+        (radius * 2.16, 0.22, 36, PAPER, 58, 1.8),
+        (radius * 1.66, 0.30, 8, AQUA, 120, 1.6),
     ):
         pts = []
         ang = math.radians(angle_deg)
@@ -207,21 +215,46 @@ def draw_prism(draw: ImageDraw.ImageDraw, cx: float, cy: float, radius: float):
 
     # Constellation dots
     rng = np.random.default_rng(20261227)
-    for _ in range(58):
+    dot_palette = [AMBER_SOFT, AMBER_SOFT, PAPER, PAPER, AQUA, IRIS_LIGHT]
+    for _ in range(64):
         theta = rng.uniform(0, 2 * math.pi)
         r = radius * rng.uniform(1.42, 2.28)
         x = cx + r * math.cos(theta)
         y = cy + r * 0.8 * math.sin(theta)
         size = rng.uniform(1.1, 3.2)
-        is_amber = rng.random() < 0.35
-        color = (*((AMBER_SOFT if is_amber else PAPER)), int(rng.uniform(70, 190)))
+        color = (*dot_palette[int(rng.integers(0, len(dot_palette)))], int(rng.uniform(80, 200)))
         od.ellipse([S * (x - size), S * (y - size), S * (x + size), S * (y + size)], fill=color)
 
     # Spark highlights
-    for x, y, r, col in ((cx + 0.42 * radius, cy - 1.62 * radius, 4.2, AMBER_SOFT), (cx - 1.72 * radius, cy - 0.35 * radius, 3.0, PAPER)):
+    for x, y, r, col in (
+        (cx + 0.42 * radius, cy - 1.62 * radius, 4.2, AMBER_SOFT),
+        (cx - 1.72 * radius, cy - 0.35 * radius, 3.0, PAPER),
+        (cx + 1.58 * radius, cy + 0.55 * radius, 2.6, AQUA),
+    ):
         od.ellipse([S * (x - r), S * (y - r), S * (x + r), S * (y + r)], fill=(*col, 235))
 
     return overlay
+
+
+def gradient_text(img: Image.Image, xy, text: str, font, stops) -> None:
+    """Paste text filled with a horizontal multi-stop gradient."""
+    mask = Image.new("L", (SW, SH), 0)
+    ImageDraw.Draw(mask).text(xy, text, font=font, fill=255)
+    bbox = mask.getbbox()
+    if bbox is None:
+        return
+    x0, y0, x1, y1 = bbox
+    width = max(x1 - x0, 1)
+    layer = Image.new("RGBA", (SW, SH), (0, 0, 0, 0))
+    ld = ImageDraw.Draw(layer)
+    for x in range(x0, x1):
+        t = (x - x0) / width * (len(stops) - 1)
+        idx = min(int(t), len(stops) - 2)
+        u = t - idx
+        c0, c1 = stops[idx], stops[idx + 1]
+        col = tuple(int(c0[i] + (c1[i] - c0[i]) * u) for i in range(3))
+        ld.line([(x, y0), (x, y1)], fill=(*col, 255))
+    img.paste(layer, (0, 0), mask)
 
 
 def main() -> None:
@@ -233,12 +266,14 @@ def main() -> None:
     font_dir = Path(args.font_dir)
     ensure_fonts(font_dir)
 
-    # Background + soft glows (numpy for smooth gradients)
+    # Background + aurora glows (numpy for smooth gradients)
     base = np.zeros((SH, SW, 3), dtype=np.float32)
     base[:, :] = np.array(INK, dtype=np.float32)
-    base = radial_glow(base, 955, 300, 235, AMBER, 0.42)
-    base = radial_glow(base, 955, 300, 120, AMBER_SOFT, 0.12)
-    base = radial_glow(base, 60, -20, 230, AMBER, 0.14)
+    base = radial_glow(base, 955, 300, 240, AMBER, 0.40)
+    base = radial_glow(base, 955, 300, 120, AMBER_SOFT, 0.13)
+    base = radial_glow(base, 1120, 96, 195, IRIS, 0.36)
+    base = radial_glow(base, 710, 610, 215, AQUA, 0.14)
+    base = radial_glow(base, 40, -10, 230, AMBER, 0.16)
     img = Image.fromarray(np.clip(base, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
 
     # Subtle grid on the left / bottom
@@ -265,10 +300,19 @@ def main() -> None:
 
     # Headline
     draw.text((S * (lx - 4), S * 136), "Goram Harsha", font=serif(font_dir, 98), fill=(*PAPER, 255))
-    draw.text((S * (lx - 4), S * 226), "Vardhan Naik", font=serif(font_dir, 98, italic=True), fill=(*AMBER_SOFT, 255))
+    gradient_text(
+        img,
+        (S * (lx - 4), S * 226),
+        "Vardhan Naik",
+        serif(font_dir, 98, italic=True),
+        [(246, 220, 166), AMBER, AMBER_SOFT, IRIS_LIGHT],
+    )
+    draw = ImageDraw.Draw(img)
 
     # Role line
     draw.rectangle([S * lx, S * 366, S * (lx + 52), S * 369], fill=(*AMBER, 255))
+    draw.rectangle([S * (lx + 52), S * 366, S * (lx + 78), S * 369], fill=(*IRIS, 235))
+    draw.rectangle([S * (lx + 78), S * 366, S * (lx + 96), S * 369], fill=(*AQUA, 235))
     draw.text((S * lx, S * 386), "Aspiring Data Analyst & Web Developer", font=manrope(font_dir, 27, 700), fill=(*PAPER, 255))
 
     # Stats
@@ -280,9 +324,9 @@ def main() -> None:
     positions = [lx, lx + 190, lx + 466]
     top = 474
     for (value, label), x in zip(stats, positions):
-        draw.line([(S * x, S * top), (S * x, S * (top + 64))], fill=(*AMBER, 210), width=int(2 * S))
+        draw.line([(S * x, S * top), (S * x, S * (top + 64))], fill=(*AMBER, 215), width=int(2 * S))
         draw.text((S * (x + 14), S * (top - 10)), value, font=serif(font_dir, 37), fill=(*PAPER, 255))
-        draw.text((S * (x + 14), S * (top + 36)), label, font=manrope(font_dir, 14.5, 600), fill=(*PAPER, 150))
+        draw.text((S * (x + 14), S * (top + 36)), label, font=manrope(font_dir, 14.5, 600), fill=(*PAPER, 165))
 
     # Footer URL
     draw.text((S * lx, S * 582), "harshavardhaneaswar1-dot.github.io/portfolio", font=manrope(font_dir, 14, 600), fill=(*PAPER, 120))

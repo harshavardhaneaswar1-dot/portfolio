@@ -29,22 +29,31 @@ export function SectionHeading({
       className={`${centered ? "mx-auto max-w-2xl text-center" : "max-w-2xl"} ${className}`}
     >
       <div
-        className={`mb-5 flex items-center gap-3 ${centered ? "justify-center" : ""}`}
+        className={`mb-4 flex items-center gap-2.5 sm:mb-5 sm:gap-3 ${centered ? "justify-center" : ""}`}
       >
         <span
-          className={`eyebrow ${dark ? "text-amber-soft" : "text-amber-deep"}`}
+          className={`eyebrow text-[10px] font-bold sm:text-[11px] ${
+            dark ? "text-amber-soft" : "text-amber-deep"
+          }`}
         >
           {index}
         </span>
-        <span className="h-px w-8 bg-amber" aria-hidden="true" />
-        <span className={`eyebrow ${dark ? "text-paper/55" : "text-ink/55"}`}>
+        <span
+          className="h-px w-7 bg-gradient-to-r from-amber via-iris/80 to-aqua/70 sm:w-10"
+          aria-hidden="true"
+        />
+        <span
+          className={`eyebrow text-[10px] sm:text-[11px] ${
+            dark ? "text-paper/60" : "text-ink/65"
+          }`}
+        >
           {eyebrow}
         </span>
       </div>
 
       <h2
         id={id}
-        className={`text-balance font-display text-4xl leading-[1.04] tracking-[-0.01em] sm:text-5xl lg:text-[3.4rem] ${
+        className={`text-balance font-display text-[2.3rem] leading-[1.02] tracking-[-0.015em] sm:text-5xl lg:text-[3.4rem] ${
           dark ? "text-paper" : "text-ink"
         }`}
       >
@@ -53,8 +62,8 @@ export function SectionHeading({
 
       {description ? (
         <p
-          className={`mt-5 text-pretty text-base leading-relaxed sm:text-lg ${
-            dark ? "text-paper/65" : "text-ink/65"
+          className={`mt-3.5 text-pretty text-[15px] leading-relaxed sm:mt-5 sm:text-lg ${
+            dark ? "text-paper/70" : "text-ink/70"
           }`}
         >
           {description}

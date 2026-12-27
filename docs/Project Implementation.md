@@ -2,9 +2,10 @@
 
 ## 1. Status
 
-- **Current stage:** Implementation started after user approval ("ok build i accept all your recomendations").
-- **Mode:** Build (Plan approved 2026-12-27).
-- **Plan source:** Approved plan in conversation: Next.js App Router, Tailwind CSS, direct Three.js hero, GitHub Pages project site `/portfolio`, palette `ink/paper/amber`, email + GitHub only, all 10 approved credentials published.
+- **Current stage:** v2 "Midnight Aurum" implemented, QA'd, audited and deployed (2026-12-27). v1 was built, audited and deployed earlier the same day (`5e098ed`).
+- **Mode:** Build (Plan approved 2026-12-27); v2 requested by user after reviewing v1 ("make it special — premium colours, transitions, 3D effects"; "make it mobile compactable").
+- **Plan source:** Approved plan in conversation: Next.js App Router, Tailwind CSS, direct Three.js hero, GitHub Pages project site `/portfolio`, core palette `ink/paper/amber` + decorative `iris/aqua` lights (v2), email + GitHub only, all 10 approved credentials published.
+- **v2 deltas:** palette refresh, "Aurum Prism" hero + desktop-only "Aurum Knot" contact scene, 3D tilt cards, count-ups, marquee, mini-dashboard visuals, gold scroll progress/scroll spy, compact mobile layout. All v1 content, privacy exclusions and static-export contract unchanged.
 
 ## 2. Baseline (before major code changes)
 
@@ -62,6 +63,7 @@
 
 ## 6. Milestones
 
+### v1 (commit `5e098ed`)
 - [x] Inspect environment, source folders, credentials
 - [x] Scaffold + baseline commit
 - [x] Asset pipeline + visual review of generated previews
@@ -72,5 +74,17 @@
 - [x] Independent audit + fixes + re-verification
 - [x] GitHub repo + Pages deployment + live verification
 - [x] Final report
+
+### v2 "Midnight Aurum" (docs commit `73c3d33`)
+- [x] v2 docs written and committed before code (`DESIGN`, `PRD`, `ARCHITECTURE`, this log)
+- [x] Design tokens, utilities, icon and OG image refreshed
+- [x] New UI components: `TiltCard`, `CountUp`, `Marquee`, `SimulationVisual`; `SectionHeading` v2
+- [x] Three.js: shared procedural environment, `HeroScene` v2, `ContactScene` + desktop-only lazy wrapper
+- [x] Header scroll-progress + scroll-spy; Footer; all sections + `CredentialsExplorer` restyled and compacted
+- [x] lint / typecheck / build
+- [x] Browser QA: 390×844 mobile, 820×620 tablet, 1440×900 desktop, reduced motion, interactions, contrast, privacy (`docs/Testing & QA.md`)
+- [ ] Independent audit + fixes + re-verification
+- [ ] Commit, push, GitHub Pages deploy and live verification
+- [ ] Final 6-part report
 
 (Unchecked items are updated as work completes.)
