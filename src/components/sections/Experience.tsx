@@ -115,8 +115,11 @@ export function Experience() {
                     {experience.metrics.map((metric) => (
                       <div
                         key={metric.label}
-                        className="border-l-2 border-amber pl-3.5 sm:pl-4"
+                        className="flex flex-col-reverse border-l-2 border-amber pl-3.5 sm:pl-4"
                       >
+                        <dt className="mt-2 text-[11.5px] font-medium leading-snug text-ink/65 sm:text-xs">
+                          {metric.label}
+                        </dt>
                         <dd className="font-display text-[1.75rem] leading-none sm:text-4xl">
                           <span className="text-gold-gradient-deep inline-block">
                             {metric.countTo !== undefined ? (
@@ -130,9 +133,6 @@ export function Experience() {
                             )}
                           </span>
                         </dd>
-                        <dt className="mt-2 text-[11.5px] font-medium leading-snug text-ink/65 sm:text-xs">
-                          {metric.label}
-                        </dt>
                       </div>
                     ))}
                   </dl>

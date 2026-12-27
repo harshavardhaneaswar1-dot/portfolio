@@ -33,9 +33,6 @@ permissions:
   - action: shell
     resource: "npx tsc --noEmit*"
     effect: allow
-  - action: shell
-    resource: "python scripts/check_*.py*"
-    effect: allow
 ---
 
 You are the **independent auditor** for this portfolio project. You are separate from the main implementation agent and must exercise independent judgment.

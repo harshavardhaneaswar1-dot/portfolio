@@ -25,7 +25,7 @@ Reusable workflow for adding content or features after v1.
 1. Add any new copy/data to `src/content/portfolio.ts`, not inline in components.
 2. Create the section in `src/components/sections/` using existing tokens and `SectionHeading`/`Reveal`.
 3. Compose it in `src/app/page.tsx`; add a nav link only if it earns its place.
-4. Keep colors restricted to ink/paper/amber tokens.
+4. Use only the v2 tokens: core ink/paper/amber, with iris/aqua as decorative light accents only (see `docs/DESIGN.md`).
 5. Update `docs/PRD.md`, `docs/DESIGN.md`, and `docs/ARCHITECTURE.md` if the change affects them.
 
 ## Adding a Client Component

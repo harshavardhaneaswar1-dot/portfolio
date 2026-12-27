@@ -1,14 +1,15 @@
 # Goram Harsha Vardhan Naik — Portfolio
 
-A single-page portfolio for an aspiring Data Analyst & Web Developer (B.Tech AI & Data Science, 2024–2028). It presents a 50-day Data Analyst internship, two Forage job simulations and 10 certificates/trainings in an editorial **Ink · Paper · Amber** design with a custom Three.js hero scene.
+A single-page portfolio for an aspiring Data Analyst & Web Developer (B.Tech AI & Data Science, 2024–2028). It presents a 50-day Data Analyst internship, two Forage job simulations and 10 certificates/trainings in a **v2 "Midnight Aurum"** design (obsidian ink, ivory paper, champagne gold, iris/aqua accent light) with two Three.js scenes.
 
 **Live site:** <https://harshavardhaneaswar1-dot.github.io/portfolio/>
 
 ## Features
 
 - Next.js 16 App Router static export hosted on GitHub Pages
-- Tailwind CSS with a strict three-colour token system
-- Custom Three.js "Signal Prism" hero scene (single canvas, reduced-motion and no-WebGL fallbacks)
+- Tailwind CSS 4 with the v2 "Midnight Aurum" token system (three core colours + two decorative light accents)
+- Custom Three.js "Aurum Prism" hero scene and desktop-only "Aurum Knot" contact scene (lazy-loaded, reduced-motion and no-WebGL fallbacks; one canvas on mobile)
+- 3D tilt cards, count-ups, issuer marquee, aurora motion, gold scroll progress and scroll-spy nav
 - Filterable credentials grid with an accessible native `<dialog>` viewer, previews and original certificates
 - Fully responsive, keyboard accessible, no tracking or backend
 - Typed local content manifests for easy maintenance
@@ -53,23 +54,23 @@ npm run build
 ## Project Structure
 
 ```text
-src/app/                 layout, page, styles, favicon
-src/components/layout/   Header, Footer
-src/components/sections/ Hero, About, Experience, AppliedWork, Credentials, SkillsEducation, Contact
-src/components/three/    HeroScene (Three.js) + browser-only wrapper
-src/components/credentials/ CredentialsExplorer
-src/components/ui/       Reveal, SectionHeading
-src/content/             typed portfolio + credential manifests
-src/lib/site.ts          site constants + assetPath helper
-public/credentials/      previews + originals
-scripts/                 asset pipeline + static export server
-docs/                    PRD, design, architecture, setup, security, QA, debugging
+src/app/                     layout, page, styles, favicon
+src/components/layout/       Header, Footer
+src/components/sections/     Hero, About, Experience, AppliedWork, Credentials, SkillsEducation, Contact
+src/components/three/        HeroScene, ContactScene, aurum-env + browser-only wrappers
+src/components/credentials/  CredentialsExplorer
+src/components/ui/           Reveal, SectionHeading, TiltCard, CountUp, Marquee, SimulationVisual, icons
+src/content/                 typed portfolio + credential manifests
+src/lib/site.ts              site constants + assetPath helper
+public/credentials/          previews + originals
+scripts/                     asset pipeline, OG image generator, static export server
+docs/                        PRD, design, architecture, security, setup, QA, debugging
 ```
 
 ## Documentation
 
 - [`docs/PRD.md`](docs/PRD.md) — goals, scope, credential allowlist
-- [`docs/DESIGN.md`](docs/DESIGN.md) — colour system, typography, Three.js art direction
+- [`docs/DESIGN.md`](docs/DESIGN.md) — v2 colour system, typography, motion and Three.js art direction
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — rendering, asset and deployment architecture
 - [`docs/Authentication & Security.md`](docs/Authentication%20%26%20Security.md) — privacy and data allowlist/exclusions
 - [`docs/Setup.md`](docs/Setup.md) — install, run, build, deploy

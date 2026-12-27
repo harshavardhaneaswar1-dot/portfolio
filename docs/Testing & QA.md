@@ -32,7 +32,7 @@
 
 - `npm` scripts for lint, typecheck, build, audit
 - Browser automation (browse MCP, real Chrome) against the static export served by `python scripts/serve_export.py --port 4173`
-- Python scripts for static export/privacy checks and WCAG contrast-ratio computation
+- One-off Python checks against `out/index.html` for export/privacy assertions and WCAG contrast-ratio computation (not committed as project scripts)
 - Pillow for cropping the full-page screenshot into review sheets
 
 ## 4. Build & Static Export (measured 2026-12-27)
@@ -112,7 +112,40 @@
 
 ## 7. Auditor
 
-Pending — independent read-only audit to be run on the v2 commit; findings and re-verification are appended below.
+Independent read-only audit run on v2 HEAD (`1fa3cc5` + working tree) on 2026-12-27.
+
+**Verdict: PASS WITH MINOR FINDINGS** (no CRITICAL, HIGH or MEDIUM code findings).
+
+### Findings and fixes
+
+| Severity | Finding | Evidence | Fix |
+|---|---|---|---|
+| LOW | `README.md` still described v1 ("Signal Prism", "strict three-colour token system", single canvas) and omitted the v2 UI components, `ContactScene` and `scripts/make_og_image.py`. | README lines 3, 11, 45–56 vs `src/components/` | README rewritten for v2. |
+| LOW | `docs/PRD.md` §2 said "one hero scene only" while the next row described the v2 Contact scene. | PRD §2 table | Row clarified: v1 hero only, v2 adds desktop-only Contact scene. |
+| LOW | `docs/Feature Development.md` step 4 restricted colours to ink/paper/amber only (v1 rule). | Feature Development §Adding a Section | Updated to v2 tokens (iris/aqua decorative only). |
+| LOW | `docs/Testing & QA.md` §3 and `.opencode/agents/auditor.md` referenced `scripts/check_*.py`, which does not exist. | `ls scripts/` | QA wording corrected; stale allowlist entry removed from auditor config. |
+| LOW | `docs/Project Implementation.md` §1 said v2 was "audited and deployed" before either happened. | §1 | Changed to "implemented and QA'd; audit and deployment pending". |
+| LOW | Experience metrics `<dl>` had `<dd>` before `<dt>` (invalid group order). | `src/components/sections/Experience.tsx` | DOM reordered to `<dt>` then `<dd>` with `flex-col-reverse` so the value stays above the label. |
+
+### Checks performed by auditor
+
+- Read all source files in `src/`, `next.config.ts`, `package.json`, `.github/workflows/deploy.yml`, all docs, `scripts/`, `public/` listing and `.opencode/agents/auditor.md`.
+- Ran `npm run lint`, `npm run typecheck`, `npm run build`, `npm run audit:prod`: all clean, 0 vulnerabilities.
+- Checked `out/index.html`: canonical and `og:image` point to `/portfolio/...`; 0 `<canvas>` in SSR; 1 `<dialog>`; 10 `<img>`; 20 `tilt-card`; only `github.com` and the site host as external links; only the portfolio email as `mailto:`; all root-relative refs under `/portfolio/`; no phone, résumé, caste or DOB keywords.
+- Verified `out/`: `.nojekyll`, `404.html`, `icon.svg` (873 B), `og-image.png` (306,623 B), 10 previews (all under 85 KB), 10 originals.
+- Recomputed WCAG contrast for key pairs: paper/ink 17.64, amber/ink 8.75, amber-soft/ink 12.97, ink/paper 17.64, ink/65 on paper 6.00, ink/60 on paper-deep 4.82, amber-deep on paper 5.50, deep gradient #AD701C on paper-deep 3.25 (large display text only), iris on ink 5.09, aqua on ink 10.90. All match §6.
+- Browser check on the rebuilt export (`agent-browser`, real Chrome):
+  - Desktop 1440×900: 2 canvases (hero 493×542 at top 129, contact 400×400), no horizontal overflow, 0 console errors, hero 811 px tall, screenshot reviewed.
+  - Mobile 390×844: 1 canvas (180×198 at top 250), no horizontal overflow, hero 715 px (bottom 772), H1 40.8 px, 0 console errors, screenshot reviewed.
+  - Experience metrics: `<dt>` precedes `<dd>` in DOM and the value renders above the label.
+
+### Areas with no findings
+
+Functional logic, privacy/data exclusions, external links, dependency risk, accessibility semantics/focus/reduced motion, basePath/asset paths, Three.js isolation and disposal, deployment workflow.
+
+### Re-verification after fixes
+
+`npm run lint`, `npm run typecheck`, `npm run build` and `npm run audit:prod` pass on the fixed tree; desktop and mobile browser checks above were re-run after the rebuild with 0 console errors. Deployment verification is recorded in §8.
 
 ## 8. Limitations
 

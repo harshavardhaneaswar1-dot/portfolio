@@ -2,7 +2,7 @@
 
 ## 1. Status
 
-- **Current stage:** v2 "Midnight Aurum" implemented, QA'd, audited and deployed (2026-12-27). v1 was built, audited and deployed earlier the same day (`5e098ed`).
+- **Current stage:** v2 "Midnight Aurum" implemented and QA'd (desktop 1440×900, tablet 820×620, mobile 390×844, reduced-motion, interactions, contrast, privacy). Audit and deployment pending (2026-12-27).
 - **Mode:** Build (Plan approved 2026-12-27); v2 requested by user after reviewing v1 ("make it special — premium colours, transitions, 3D effects"; "make it mobile compactable").
 - **Plan source:** Approved plan in conversation: Next.js App Router, Tailwind CSS, direct Three.js hero, GitHub Pages project site `/portfolio`, core palette `ink/paper/amber` + decorative `iris/aqua` lights (v2), email + GitHub only, all 10 approved credentials published.
 - **v2 deltas:** palette refresh, "Aurum Prism" hero + desktop-only "Aurum Knot" contact scene, 3D tilt cards, count-ups, marquee, mini-dashboard visuals, gold scroll progress/scroll spy, compact mobile layout. All v1 content, privacy exclusions and static-export contract unchanged.
@@ -60,6 +60,7 @@
 | v2 3D & motion | `src/components/three/*`, `TiltCard`, `CountUp`, `Marquee`, `SimulationVisual`, `Header`, sections | Hero + Contact scenes, tilt/glare, counters, marquee, mini charts |
 | v2 mobile compaction | all sections + `Header`, `Footer`, `CredentialsExplorer` | Smaller padding/type, compact hero scene, hidden contact orb below `lg` |
 | CI/deploy | `.github/workflows/deploy.yml`, `public/.nojekyll` | GitHub Pages only |
+| Audit fixes | `README.md`, `docs/PRD.md`, `docs/Feature Development.md`, `docs/Testing & QA.md`, `.opencode/agents/auditor.md`, `src/components/sections/Experience.tsx` | Minor doc inconsistencies fixed; `<dl>` order in experience metrics corrected; re-verified lint/typecheck/build/browser |
 
 ## 6. Milestones
 
@@ -83,7 +84,7 @@
 - [x] Header scroll-progress + scroll-spy; Footer; all sections + `CredentialsExplorer` restyled and compacted
 - [x] lint / typecheck / build
 - [x] Browser QA: 390×844 mobile, 820×620 tablet, 1440×900 desktop, reduced motion, interactions, contrast, privacy (`docs/Testing & QA.md`)
-- [ ] Independent audit + fixes + re-verification
+- [x] Independent audit + fixes + re-verification
 - [ ] Commit, push, GitHub Pages deploy and live verification
 - [ ] Final 6-part report
 

@@ -15,7 +15,7 @@ A public, single-page portfolio for **Goram Harsha Vardhan Naik**, a third-year 
 |---|---|
 | Framework | Next.js App Router + TypeScript |
 | Styling | Tailwind CSS |
-| 3D | Direct Three.js, one hero scene only |
+| 3D | Direct Three.js; v1 hero scene only, v2 adds the desktop-only Contact scene (see next row) |
 | Motion | CSS + IntersectionObserver reveal, with reduced-motion fallbacks |
 | Hosting | GitHub Pages static export under `/portfolio` |
 | Palette (v2) | Obsidian Ink `#070B14` · Ivory Paper `#F7F2E8` · Champagne Gold `#D9A441` + decorative Aurora lights Iris `#7B6CFF` & Aqua `#3FD6C4` |
