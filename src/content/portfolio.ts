@@ -159,3 +159,51 @@ export const education = [
     score: "78.6%",
   },
 ] as const;
+
+
+export const featuredProjects = [
+  {
+    slug: "eeshara",
+    title: "Eeshara",
+    category: "Mobile application",
+    description:
+      "An AI-assisted Android-first music and file app with combined catalogue search, playback queue, playlists, lyrics, document viewing and an AI assistant.",
+    stack: ["React Native", "Expo", "TypeScript", "AsyncStorage"],
+    highlights: ["Dual-catalogue music search", "Player, queue and playlists", "AI assistant and document viewer"],
+    repo: "https://github.com/harshavardhaneaswar1-dot/eeshara",
+    visual: "music",
+  },
+  {
+    slug: "retail-sales",
+    title: "Retail Sales Dashboard",
+    category: "Data analytics · Power BI",
+    description:
+      "An interactive Superstore report exploring sales, profit, regional performance, product categories and discount patterns across 10,194 order lines.",
+    stack: ["Power BI", "Power Query", "DAX"],
+    highlights: ["Sales and profit KPIs", "Regional and category analysis", "Discount versus profitability"],
+    repo: "https://github.com/harshavardhaneaswar1-dot/projects-of-data-analyst-",
+    visual: "retail",
+  },
+  {
+    slug: "telco-churn",
+    title: "Telecom Customer Churn",
+    category: "Data analytics · Power BI",
+    description:
+      "A customer churn analysis using 7,043 records to explore how contract type, tenure and service choices relate to customer retention.",
+    stack: ["Power BI", "Power Query", "DAX"],
+    highlights: ["Churn-rate overview", "Contract and tenure comparisons", "Service-level risk patterns"],
+    repo: "https://github.com/harshavardhaneaswar1-dot/projects-of-data-analyst-",
+    visual: "churn",
+  },
+  {
+    slug: "netflix-cleaning",
+    title: "Netflix Data Cleaning",
+    category: "Data preparation · Power BI",
+    description:
+      "A reproducible Power Query workflow profiling and cleaning the Netflix Titles 2021 dataset (8,807 rows × 12 columns), with documented quality checks.",
+    stack: ["Power BI", "Power Query", "Data Quality"],
+    highlights: ["Missing-value profiling", "Duplicate and type checks", "Documented cleaning decisions"],
+    repo: "https://github.com/harshavardhaneaswar1-dot/harsha-data-cleaning-task1",
+    visual: "netflix",
+  },
+] as const;
