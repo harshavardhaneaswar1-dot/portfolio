@@ -5,6 +5,7 @@ import { AppliedWork } from "@/components/sections/AppliedWork";
 import { Contact } from "@/components/sections/Contact";
 import { Credentials } from "@/components/sections/Credentials";
 import { Experience } from "@/components/sections/Experience";
+import { FeaturedProjects } from "@/components/sections/FeaturedProjects";
 import { Hero } from "@/components/sections/Hero";
 import { SkillsEducation } from "@/components/sections/SkillsEducation";
 import { Marquee } from "@/components/ui/Marquee";
@@ -25,6 +26,7 @@ export default function Home() {
         <About />
         <Experience />
         <AppliedWork />
+        <FeaturedProjects />
         <Credentials />
         <SkillsEducation />
         <Contact />
