@@ -39,11 +39,11 @@ E:\react.js_portfolio\
    │  ├─ layout.tsx                  Fonts, metadata, Skip link
    │  └─ page.tsx                    Section composition
    ├─ components/
-   │  ├─ layout/                     Header, Footer
+   │  ├─ layout/                     Header (client: menu, scroll progress, scroll spy), Footer
    │  ├─ sections/                   Hero, About, Experience, AppliedWork, Credentials, SkillsEducation, Contact
-   │  ├─ credentials/                CredentialsExplorer (client)
-   │  ├─ three/                      HeroScene (client, Three.js), HeroSceneWrapper (client, dynamic import)
-   │  └─ ui/                         Reveal, SectionHeading
+   │  ├─ credentials/                CredentialsExplorer (client: filters, tilt cards, dialog viewer)
+   │  ├─ three/                      HeroScene + HeroSceneWrapper, ContactScene + ContactSceneWrapper (client, dynamic import)
+   │  └─ ui/                         Reveal, SectionHeading, TiltCard, CountUp, Marquee, SimulationVisual, icons
    ├─ content/
    │  ├─ credentials.ts              Typed credential manifest
    │  └─ portfolio.ts                Profile, experience, skills, education data
@@ -54,29 +54,36 @@ E:\react.js_portfolio\
 
 1. `src/app/page.tsx` is a Server Component composing section components from the typed content manifests.
 2. Interactive parts are leaf Client Components:
-   - `Header`: mobile menu state.
-   - `Reveal`: IntersectionObserver visibility.
-   - `HeroSceneWrapper` → dynamic `HeroScene`: Three.js scene, browser-only.
-   - `CredentialsExplorer`: filter state, selected credential, native dialog.
+   - `Header`: mobile menu state, scroll-progress bar and active-section scroll spy.
+   - `Reveal`: IntersectionObserver visibility (opacity + translate).
+   - `CountUp`: IntersectionObserver count-up for numeric stats; SSR renders the final value.
+   - `TiltCard`: pointer-driven 3D tilt + glare; opts out for touch and reduced motion.
+   - `HeroSceneWrapper` → dynamic `HeroScene`, and `ContactSceneWrapper` → dynamic `ContactScene`: browser-only Three.js scenes.
+   - `CredentialsExplorer`: filter state, selected credential, native `<dialog>` viewer.
 3. Credential manifest (`src/content/credentials.ts`) is the single source of truth for preview paths, original files, verification URLs and metadata.
 4. All URLs for `public/` assets go through `assetPath()` in `src/lib/site.ts`, which prepends `/portfolio`.
 5. No data fetching at runtime; the whole page is pre-rendered to static HTML at build time.
+6. The issuer `Marquee` and `SimulationVisual` charts are pure server-rendered markup/CSS/SVG (no JS).
 
 ## 5. Three.js Isolation
 
-- `HeroSceneWrapper` is a Client Component using:
+Both 3D scenes follow the same browser-only contract:
+
+- `HeroSceneWrapper` / `ContactSceneWrapper` are Client Components using:
   ```ts
   const HeroScene = dynamic(() => import("./HeroScene"), { ssr: false });
   ```
-- `HeroScene` creates the renderer inside `useEffect`, attaches a canvas inside a container ref, and manages:
-  - `ResizeObserver` for sizing and responsive scaling
+- Each scene creates its renderer inside `useEffect`, attaches the canvas inside a container ref, and manages:
+  - `ResizeObserver` for sizing and responsive framing
   - capped pixel ratio `Math.min(devicePixelRatio, 1.75)`
   - `renderer.setAnimationLoop` for drawing
   - `IntersectionObserver` + `visibilitychange` to pause/resume when hidden/off-screen
   - `matchMedia("(prefers-reduced-motion: reduce)")` for static rendering
-  - keyboard-free, pointer-events-none decorative interaction; window `pointermove` drives small parallax
-  - cleanup of observers, listeners, animation loop, geometries, materials, renderer and context
-- If renderer creation throws, the component exits quietly and the wrapper's CSS/SVG fallback stays visible.
+  - pointer-events-none decorative interaction; window `pointermove` drives small parallax (hero only)
+  - cleanup of observers, listeners, animation loop, geometries, materials, textures, renderer and context
+- Hero "Aurum Prism": golden physical-material icosahedron, ivory edges, iris/aqua wireframe shells, three rings with orbiting satellites, six floating shards, additive glow sprite, two particle fields, four lights, intro settle animation and pointer parallax.
+- Contact "Aurum Knot": gold torus knot inside an iris wireframe sphere with an orbital ring and small particle field. It is rendered only at `lg+` and sits behind the glass CTA card; its lazy chunk loads only on desktop.
+- If renderer creation throws, the component exits quietly and the wrapper's CSS/SVG fallback stays visible (prism mark for hero, orbit rings for contact).
 
 ## 6. Asset Pipeline
 
@@ -100,8 +107,9 @@ E:\react.js_portfolio\
 ## 8. Performance Strategy
 
 - No icon/animation/UI libraries beyond Next.js, React, Tailwind, Three.js.
-- Three.js is dynamically imported and excluded from initial HTML/SSR output.
+- Three.js is dynamically imported and excluded from initial HTML/SSR output; the Contact scene is additionally hidden and not hydrated below `lg`.
 - Certificate previews are WebP (10 files, all under ~85 KB each) and lazy-loaded below the fold.
 - Fonts are self-hosted by `next/font`; no Google Fonts runtime requests.
+- Motion is CSS-first (transform/opacity only); JS animations are limited to rAF-throttled pointer tilt, count-ups and scene rendering. `prefers-reduced-motion` disables non-essential motion.
 - No analytics/tracking scripts.
 - Real measurements are recorded in `docs/Testing & QA.md`; targets are never presented as results.

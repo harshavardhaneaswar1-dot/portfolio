@@ -18,7 +18,9 @@ A public, single-page portfolio for **Goram Harsha Vardhan Naik**, a third-year 
 | 3D | Direct Three.js, one hero scene only |
 | Motion | CSS + IntersectionObserver reveal, with reduced-motion fallbacks |
 | Hosting | GitHub Pages static export under `/portfolio` |
-| Palette | Ink `#0B1320` · Paper `#F7F4ED` · Burnt Amber `#C27A2C` |
+| Palette (v2) | Obsidian Ink `#070B14` · Ivory Paper `#F7F2E8` · Champagne Gold `#D9A441` + decorative Aurora lights Iris `#7B6CFF` & Aqua `#3FD6C4` |
+| Motion & 3D (v2) | Card tilt/glare, count-ups, marquee, aurora blobs, upgraded Three.js hero, second desktop-only Contact 3D scene |
+| Mobile (v2) | Compact spacing/typography, ~180px hero scene, 2-col stat tiles, single-column cards, desktop-only contact orb |
 | Contact | Email + GitHub only; **no phone**, **no résumé download** |
 | Credentials | Publish all 10 certificate previews + allowlisted original files |
 | Scope | Single page + accessible certificate viewer |
@@ -76,6 +78,7 @@ Sections, in order:
 - No horizontal overflow at 360 px, 768 px and 1440 px viewports.
 - Hero renders Three.js scene, pauses when hidden/off-screen, respects reduced motion and degrades gracefully without WebGL.
 - No console errors, failed requests or broken links.
+- v2: premium obsidian/ivory/champagne palette with decorative iris/aqua aurora light; 3D tilt cards; animated counters and marquee; upgraded hero scene; mobile hero stays compact with no overlap at 360px.
 - Lint, TypeScript check and production build pass.
 - Independent auditor findings are resolved or explicitly documented.
 - GitHub Pages workflow deploys successfully and the live URL is verified.

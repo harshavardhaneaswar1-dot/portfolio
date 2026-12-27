@@ -20,13 +20,19 @@
 | Date | Decision | Source |
 |---|---|---|
 | 2026-12-27 | Next.js App Router + TypeScript + Tailwind CSS | User instruction + approved plan |
-| 2026-12-27 | Three.js direct, one hero scene; no R3F | User instruction + approved default |
+| 2026-12-27 | Three.js direct, no R3F | User instruction + approved default |
 | 2026-12-27 | GitHub Pages project site `/portfolio` | User accepted recommended defaults |
-| 2026-12-27 | Ink / Paper / Burnt Amber palette | User accepted recommended defaults |
+| 2026-12-27 | Ink / Paper / Burnt Amber palette (v1) | User accepted recommended defaults |
 | 2026-12-27 | Public contact = email + GitHub only; no phone, no résumé download | User accepted recommended defaults |
 | 2026-12-27 | Publish all 10 credential previews + originals | User accepted recommended defaults |
 | 2026-12-27 | Single page + accessible certificate viewer | User accepted recommended defaults |
 | 2026-12-27 | Disable Next `cacheComponents` and `partialPrefetching` for `output: "export"` | Verified in local Next.js 16.5.3 static-export docs |
+| 2026-12-27 | **v2 redesign approved by user feedback:** "make it special — premium colours, transitions, 3D effects; make it mobile compactable" | User message after reviewing v1 sections |
+| 2026-12-27 | v2 palette: Obsidian Ink `#070B14` / Ivory Paper `#F7F2E8` / Champagne Gold `#D9A441` + decorative Aurora lights Iris `#7B6CFF` & Aqua `#3FD6C4` | User requested premium colours; supersedes strict 3-colour v1 rule |
+| 2026-12-27 | v2 3D: upgraded hero scene + desktop-only Contact Three.js scene + pointer-driven 3D tilt cards | User requested 3D effects |
+| 2026-12-27 | v2 transitions: gold scroll progress, scroll-spy nav, count-ups, marquee ticker, float/glow/aurora motion, shine CTAs | User requested transitions |
+| 2026-12-27 | v2 mobile: compact spacing/typography, ~180px hero scene, 2-col tiles, margins `px-4`, contact orb hidden below `lg` | User requested mobile compactness |
+| 2026-12-27 | v2 keeps all v1 content, privacy exclusions, accessibility and static-export contract unchanged | Rulebook + PRD constraints |
 
 ## 4. Credential Verification Notes
 
@@ -47,7 +53,11 @@
 |---|---|---|
 | Docs-first | `docs/*`, `README.md`, `AGENTS.md` | No runtime impact |
 | Static export config | `next.config.ts` | Disables cacheComponents/partialPrefetching; adds basePath, output export, unoptimized images |
-| Portfolio implementation | `src/app/*`, `src/components/*`, `src/content/*`, `src/lib/*` | Single page; no data layer |
+| v1 portfolio implementation (`5e098ed`) | `src/app/*`, `src/components/*`, `src/content/*`, `src/lib/*`, `scripts/make_og_image.py`, `public/og-image.png` | Single page; no data layer; lint/typecheck/build pass |
+| v2 docs update | `docs/DESIGN.md`, `docs/PRD.md`, `docs/ARCHITECTURE.md`, `docs/Project Implementation.md` | Committed before v2 code |
+| v2 design system | `src/app/globals.css`, `src/app/layout.tsx`, `src/app/icon.svg`, `scripts/make_og_image.py`, `public/og-image.png` | New palette tokens, aurora/gold effects, marquee/tilt/dialog styles |
+| v2 3D & motion | `src/components/three/*`, `TiltCard`, `CountUp`, `Marquee`, `SimulationVisual`, `Header`, sections | Hero + Contact scenes, tilt/glare, counters, marquee, mini charts |
+| v2 mobile compaction | all sections + `Header`, `Footer`, `CredentialsExplorer` | Smaller padding/type, compact hero scene, hidden contact orb below `lg` |
 | CI/deploy | `.github/workflows/deploy.yml`, `public/.nojekyll` | GitHub Pages only |
 
 ## 6. Milestones
