@@ -30,15 +30,15 @@ export const heroStats: readonly HeroStat[] = [
 
 export const about = {
   paragraphs: [
-    "I'm a third-year B.Tech Artificial Intelligence & Data Science student at Dhanalakshmi Srinivasan University, focused on turning raw data into clear, useful insights.",
+    "I'm a third-year B.Tech Artificial Intelligence & Data Science student at Dhanalakshmi Srinivasan University, interested in data analysis, web development and building useful mobile applications.",
     "During a 50-day remote internship at Elevate Labs, I worked on data preparation, analysis and visualisation — and was named Best Performer. I've also completed job simulations with Tata and Deloitte Australia through Forage, and I keep strengthening my skills through free, practical courses.",
-    "I'm calm under pressure, detail-oriented and enjoy communicating findings clearly — whether through a chart, a concise slide or a clean web interface. This portfolio itself is built with Next.js, Tailwind CSS and Three.js.",
+    "I enjoy turning ideas into practical projects — from data dashboards to web and mobile applications. I use AI-assisted development to accelerate implementation while reviewing and learning how the code works. This portfolio is built with Next.js, TypeScript, Tailwind CSS and Three.js.",
   ],
   facts: [
     { label: "Based in", value: "Andhra Pradesh, India" },
     { label: "Degree", value: "B.Tech AI & Data Science, 2024–2028" },
     { label: "Current score", value: "74%" },
-    { label: "Focus", value: "Data analysis · Visualisation · Web" },
+    { label: "Focus", value: "Data analysis · Web & app development · AI" },
   ],
 } as const;
 
@@ -118,11 +118,24 @@ export const skillGroups = [
   },
   {
     title: "Web Development",
-    items: ["HTML", "CSS", "JavaScript", "React"],
+    items: [
+      "Next.js (App Router)",
+      "TypeScript",
+      "JavaScript",
+      "Tailwind CSS",
+      "HTML",
+      "CSS",
+      "React (via Next.js)",
+    ],
+  },
+  {
+    title: "App Development",
+    items: ["React Native", "Expo", "TypeScript"],
   },
   {
     title: "AI & Workflow",
     items: [
+      "AI-assisted development",
       "Prompt Engineering",
       "Git & GitHub",
       "Data Storytelling",
