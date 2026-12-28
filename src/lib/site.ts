@@ -1,7 +1,7 @@
 export const SITE = {
   name: "Goram Harsha Vardhan Naik",
   shortName: "Harsha",
-  role: "Aspiring Data Analyst & Web Developer",
+  role: "Aspiring Next.js Developer | Data Analyst | App Developer",
   email: "harshavardhaneaswar1@gmail.com",
   github: "https://github.com/harshavardhaneaswar1-dot",
   githubHandle: "harshavardhaneaswar1-dot",
