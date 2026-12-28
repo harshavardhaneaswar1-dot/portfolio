@@ -1,88 +1,81 @@
-# Goram Harsha Vardhan Naik — Portfolio
+# Harsha Vardhan — Next.js Developer Portfolio
 
-A single-page portfolio for an aspiring Data Analyst & Web Developer (B.Tech AI & Data Science, 2024–2028). It presents a 50-day Data Analyst internship, two Forage job simulations and 10 certificates/trainings in a **v2 "Midnight Aurum"** design (obsidian ink, ivory paper, champagne gold, iris/aqua accent light) with two Three.js scenes.
+Personal developer portfolio built with **Next.js**, TypeScript and modern frontend tooling. It presents web development as my primary focus, alongside practical work in data analytics and mobile app development.
 
-**Live site:** <https://harshavardhaneaswar1-dot.github.io/portfolio/>
+**Live portfolio:** https://harshavardhaneaswar1-dot.github.io/portfolio/
 
-## Features
+## Featured work
 
-- Next.js 16 App Router static export hosted on GitHub Pages
-- Tailwind CSS 4 with the v2 "Midnight Aurum" token system (three core colours + two decorative light accents)
-- Custom Three.js "Aurum Prism" hero scene and desktop-only "Aurum Knot" contact scene (lazy-loaded, reduced-motion and no-WebGL fallbacks; one canvas on mobile)
-- 3D tilt cards, count-ups, issuer marquee, aurora motion, gold scroll progress and scroll-spy nav
-- Filterable credentials grid with an accessible native `<dialog>` viewer, previews and original certificates
-- Fully responsive, keyboard accessible, no tracking or backend
-- Typed local content manifests for easy maintenance
+- **Personal Portfolio** — Next.js App Router, React, TypeScript, Tailwind CSS and Three.js; responsive layout, motion effects and GitHub Pages static deployment.
+- **Eeshara** — React Native and Expo music and file application. Built with AI-assisted development; the repository documents the development approach and project limitations.
+- **Retail Sales Dashboard** — Power BI report exploring sales, profit, geography and product performance.
+- **Telecom Customer Churn** — Power BI analysis of churn patterns across contracts, tenure and services.
+- **Netflix Data Cleaning** — Power Query data preparation and quality checks in Power BI.
 
-## Tech Stack
+## Technology
 
-| Layer | Technology |
+| Area | Technologies |
 |---|---|
-| Framework | Next.js 16.5.3 (App Router, TypeScript) |
+| Primary web framework | Next.js 16.5.3 (App Router) |
+| Programming languages | TypeScript, JavaScript |
 | UI | React 19.3.1, Tailwind CSS 4 |
-| 3D | Three.js 0.188.0 (direct, no wrapper library) |
-| Hosting | GitHub Pages (static export, `basePath: /portfolio`) |
-| Assets | Pre-generated WebP previews + allowlisted original PDFs/images |
+| 3D | Three.js 0.188.0 |
+| App development | React Native, Expo (Eeshara) |
+| Data analytics | Power BI, Power Query, DAX, Python (pandas), Excel, SQL |
+| Hosting | GitHub Pages (static export) |
 
-## Local Development
+## Portfolio features
 
-```powershell
+- Responsive, single-page portfolio with accessible navigation.
+- Three.js hero and contact scenes with reduced-motion and no-WebGL fallbacks.
+- Motion effects, 3D tilt cards, count-ups and scroll-aware navigation.
+- Filterable credentials grid with previews and original certificate files.
+- Typed local content manifests and static deployment; no backend or tracking.
+
+## Run locally
+
+```bash
 npm ci
 npm run dev
 ```
 
-Open <http://localhost:3000/portfolio/>.
+Open http://localhost:3000/portfolio/.
 
-## Build & Preview Static Export
+## Build and quality checks
 
-```powershell
-npm run build
-python scripts/serve_export.py --port 4173
-```
-
-Open <http://127.0.0.1:4173/portfolio/>.
-
-## Quality Checks
-
-```powershell
+```bash
 npm run lint
 npm run typecheck
 npm run audit:prod
 npm run build
 ```
 
-## Project Structure
+The project is configured for static export to GitHub Pages using `basePath: /portfolio`. Pushes to `main` trigger the GitHub Actions deployment workflow.
+
+## Project structure
 
 ```text
-src/app/                     layout, page, styles, favicon
-src/components/layout/       Header, Footer
-src/components/sections/     Hero, About, Experience, AppliedWork, Credentials, SkillsEducation, Contact
-src/components/three/        HeroScene, ContactScene, aurum-env + browser-only wrappers
-src/components/credentials/  CredentialsExplorer
-src/components/ui/           Reveal, SectionHeading, TiltCard, CountUp, Marquee, SimulationVisual, icons
-src/content/                 typed portfolio + credential manifests
-src/lib/site.ts              site constants + assetPath helper
-public/credentials/          previews + originals
-scripts/                     asset pipeline, OG image generator, static export server
-docs/                        PRD, design, architecture, security, setup, QA, debugging
+src/app/                     App Router layout, page and styles
+src/components/layout/       Header and footer
+src/components/sections/     Portfolio content sections
+src/components/three/        Three.js scenes and browser-only wrappers
+src/components/credentials/  Credentials explorer
+src/components/ui/           Shared UI and motion components
+src/content/                 Typed portfolio and credential manifests
+src/lib/site.ts              Site constants and asset-path helper
+public/credentials/          Certificate previews and source files
+scripts/                     Asset, preview and static-export utilities
+docs/                        Product, design, architecture and QA notes
 ```
 
-## Documentation
+## Related repositories
 
-- [`docs/PRD.md`](docs/PRD.md) — goals, scope, credential allowlist
-- [`docs/DESIGN.md`](docs/DESIGN.md) — v2 colour system, typography, motion and Three.js art direction
-- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — rendering, asset and deployment architecture
-- [`docs/Authentication & Security.md`](docs/Authentication%20%26%20Security.md) — privacy and data allowlist/exclusions
-- [`docs/Setup.md`](docs/Setup.md) — install, run, build, deploy
-- [`docs/Testing & QA.md`](docs/Testing%20%26%20QA.md) — test matrix and measured results
-- [`docs/Project Implementation.md`](docs/Project%20Implementation.md) — decisions, timeline, change log
-- [`docs/Feature Development.md`](docs/Feature%20Development.md) — how to extend the site
-- [`docs/Debugging.md`](docs/Debugging.md) — common issues
+- [Eeshara](https://github.com/harshavardhaneaswar1-dot/eeshara)
+- [Power BI Analytics Projects](https://github.com/harshavardhaneaswar1-dot/projects-of-data-analyst-)
+- [Netflix Data Cleaning](https://github.com/harshavardhaneaswar1-dot/harsha-data-cleaning-task1)
 
-## Deployment
+## About
 
-Pushes to `main` trigger `.github/workflows/deploy.yml`, which installs, lints, typechecks, builds the static export and deploys `out/` to GitHub Pages. Pages must be configured with **GitHub Actions** as the source.
+I am an aspiring Next.js Developer, Data Analyst and App Developer. I use AI-assisted development tools as part of my project workflow and review the resulting implementation as I learn and build.
 
-## Licence & Content
-
-Personal portfolio content and certificate images belong to Goram Harsha Vardhan Naik. Code is provided for this personal project; please do not reuse personal details or credential images.
+Code and personal portfolio materials are provided for project review. Certificate images and personal information should not be reused.
