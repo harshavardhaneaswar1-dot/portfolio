@@ -30,15 +30,15 @@ export const heroStats: readonly HeroStat[] = [
 
 export const about = {
   paragraphs: [
-    "I'm a third-year B.Tech Artificial Intelligence & Data Science student at Dhanalakshmi Srinivasan University, interested in data analysis, web development and building useful mobile applications.",
+    "I'm a third-year B.Tech Artificial Intelligence & Data Science student at Dhanalakshmi Srinivasan University, focused primarily on Next.js web development, with additional interests and project experience in data analytics and mobile application development.",
     "During a 50-day remote internship at Elevate Labs, I worked on data preparation, analysis and visualisation — and was named Best Performer. I've also completed job simulations with Tata and Deloitte Australia through Forage, and I keep strengthening my skills through free, practical courses.",
-    "I enjoy turning ideas into practical projects — from data dashboards to web and mobile applications. I use AI-assisted development to accelerate implementation while reviewing and learning how the code works. This portfolio is built with Next.js, TypeScript, Tailwind CSS and Three.js.",
+    "My primary web-development framework is Next.js, built on React. I use JavaScript and TypeScript to create responsive interfaces and practical web experiences. I also build mobile applications with React Native and Expo, and explore data through analytics projects. I use AI-assisted development tools to accelerate implementation while reviewing, testing and learning how the code works. This portfolio is built with Next.js, TypeScript, Tailwind CSS and Three.js.",
   ],
   facts: [
     { label: "Based in", value: "Andhra Pradesh, India" },
     { label: "Degree", value: "B.Tech AI & Data Science, 2024–2028" },
     { label: "Current score", value: "74%" },
-    { label: "Focus", value: "Data analysis · Web & app development · AI" },
+    { label: "Focus", value: "Next.js development · Data analytics · App development" },
   ],
 } as const;
 
@@ -105,16 +105,8 @@ export const simulations = [
 
 export const skillGroups = [
   {
-    title: "Data & Analytics",
-    items: [
-      "SQL",
-      "Python (pandas)",
-      "Microsoft Excel",
-      "Power BI",
-      "Data Cleaning",
-      "Exploratory Data Analysis",
-      "Data Visualisation",
-    ],
+    title: "Programming Languages",
+    items: ["JavaScript", "TypeScript", "Python", "SQL"],
   },
   {
     title: "Web Development",
@@ -130,10 +122,14 @@ export const skillGroups = [
   },
   {
     title: "App Development",
-    items: ["React Native", "Expo", "TypeScript"],
+    items: ["React Native", "Expo"],
   },
   {
-    title: "AI & Workflow",
+    title: "Data Analytics",
+    items: ["Power BI", "Pandas", "Microsoft Excel", "Data Cleaning", "Data Visualisation"],
+  },
+  {
+    title: "Tools & Workflow",
     items: [
       "AI-assisted development",
       "Prompt Engineering",
